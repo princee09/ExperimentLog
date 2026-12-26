@@ -3,6 +3,7 @@ import { AuthScreen } from './AuthScreens.jsx';
 import { useAuth } from './authState.js';
 import WorkspaceLayout from './WorkspaceLayout.jsx';
 import { ComparePage, DashboardPage, ExperimentDetailPage, ExperimentsPage } from './ResearchPages.jsx';
+import AdminPage from './AdminPage.jsx';
 import './App.css';
 import './product.css';
 
@@ -25,7 +26,7 @@ export default function App() {
         <Route path="experiments" element={<ExperimentsPage />} />
         <Route path="experiments/:id" element={<ExperimentDetailPage />} />
         <Route path="compare" element={<ComparePage />} />
-        <Route path="admin" element={<ProtectedRoute role="admin"><div className="loading-block">Administration is not available yet.</div></ProtectedRoute>} />
+        <Route path="admin" element={<ProtectedRoute role="admin"><AdminPage /></ProtectedRoute>} />
       </Route>
       <Route path="*" element={<Navigate to={user ? '/dashboard' : '/login'} replace />} />
     </Routes>
